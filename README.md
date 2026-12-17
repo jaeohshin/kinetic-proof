@@ -19,6 +19,14 @@ discrimination 14.7 -> 32.8 at the measured outward fraction, at a cost
 of 2% of delivery. The gain is controlled by a single dimensionless
 group, k_off(agonist) * tau.
 
+The result survives a change of scoring. If arrival at the cSMAC ends
+signalling rather than reading it out, the quantity to score is the time
+a cluster stays engaged before arrival. Both scorings give the same
+direction and nearly the same gain (2.32x vs 2.15x at the measured
+outward fraction); the absolute discrimination differs, because engaged
+time is capped at k_off(non-agonist) * <T> by the length of the journey.
+See `src/score_engaged_time.py` and `figures/scoring.png`.
+
 ## Layout
 
 ```
