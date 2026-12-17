@@ -16,28 +16,31 @@
 A T cell must pick out a few dangerous protein fragments from millions of harmless
 ones that stick almost as firmly. Part of the answer is geometry. The cell grips a fragment at
 the edge of its contact with another cell and drags it inward, reading the signal at the centre.
-A weak grip lets go on the way, so the journey is the test, and a slower one is stricter. We find
+A weak grip lets go on the way, so the journey is the test, and a slower one stricter. We find
 by simulation that what sets the strictness is the net speed of that inward pull, not how the
-pull is made. A cell cannot switch the pull off, since it does other work, but it can send cargo
-back outward, and the protein WASP sets how much.
+pull is made. A cell cannot easily switch the pull off, which does other work, but it can send
+cargo back outward, and the protein WASP sets how much.
 \end{minipage}\end{center}
 \vspace{0.3em}
 
 \begin{abstract}\noindent
 Antigen-engaged receptor microclusters form at the rim of the immunological synapse and are
 carried to its centre, where signalling is terminated. The transit takes time, short-lived
-complexes dissociate on the way, and the synapse therefore performs spatial proofreading. Its
+complexes dissociate on the way, and the synapse is therefore positioned to perform spatial
+proofreading. Its
 P\'eclet number is $2.1$, so the transport is diffusive and discrimination follows the
 square-root law rather than its advective counterpart. In an agent-based lattice model calibrated
 to measured flow speeds and diffusivities, discrimination is set by the net inward drift and not
-by how that drift is produced: slowing the flow and reversing it for a fraction $\fout$ of the
-time fall on one curve while the outward runs are short, rising from $14.2\pm0.6$ at full drift
-to $59.2\pm2.7$ at zero. Roughly $40\%$ of TCR microclusters in primary T cells do move outward,
-carried by anterograde actin waves coupled through WASP, which places the synapse near zero net
-drift. Waves are not an efficient route to it: at $\Tsw=10\,$s they recover $71\%$ of the
-zero-drift value, because the rim truncates long outward runs. WASP$^{-/-}$ cells, which retain
-the waves but lose receptor coupling to them, are predicted to discriminate $1.71\times$ worse
-while delivering slightly more.
+by how that drift is produced, as long as the drift is large: slowing the flow and reversing it
+for a fraction $\fout$ of the time agree at full and at $0.8$ of full drift, and slowing the flow
+to zero raises discrimination from $14.2\pm0.6$ to $59.2\pm2.7$. Roughly $40\%$ of motile TCR
+microclusters in primary T cells do move outward, carried by anterograde actin waves coupled
+through WASP, which places the synapse at a nominal net drift of $0.14$. Waves are not an
+efficient route to low drift: at a switching time of $10\,$s they recover $71\%$ of the
+zero-drift value, because the rim truncates long outward runs, and the effective drift reduction
+depends on that unmeasured time. WASP$^{-/-}$ cells, which retain the waves but largely lose
+receptor coupling to them, are predicted to discriminate $1.71\times$ worse while delivering
+slightly more.
 \end{abstract}
 
 \begin{figure}[h]\centering
@@ -212,9 +215,9 @@ scaling laws.}
 
 \subsection{Two routes, one variable}
 
-Discrimination is set by the net inward drift, not by how that drift is produced. Scaling the hop
-bias down and reversing it for a fraction $\fout$ of the time give the same discrimination at the
-same nominal net drift $v(1-2\fout)$ while the drift is large: $14.2\pm0.6$ against $14.3\pm0.4$
+While the net inward drift is large, discrimination is set by that drift and not by how it is
+produced. Scaling the hop bias down and reversing it for a fraction $\fout$ of the time give the
+same discrimination at the same nominal net drift $v(1-2\fout)$: $14.2\pm0.6$ against $14.3\pm0.4$
 at full drift, $17.4\pm0.6$ against $17.1\pm0.5$ at $0.8$ (Fig.~\ref{fig:drift}a). The two
 separate as the drift falls, and at zero nominal drift the slowed flow reaches $59.2\pm2.7$ while
 waves at $\Tsw=10\,$s reach $42.2\pm1.1$, $71\%$ of it.
@@ -229,7 +232,8 @@ runs short against the disc recover the zero-drift limit.
 Slowing the flow is therefore the more effective route, and it is the one the cell does not have:
 retrograde flow also generates the load that the catch-bond step uses \cite{liu14,sibener18}. The
 outward fraction is the quantity observed to vary between genotypes \cite{kumari25}, and at the
-measured $\fout=0.43$ the synapse sits at $14\%$ of full net drift.
+measured $\fout=0.43$ the synapse sits nominally at $14\%$ of full net drift; how much of that
+reduction is realised depends on $\Tsw$ (Fig.~\ref{fig:drift}b).
 
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{drift.png}
@@ -272,8 +276,8 @@ discrimination costs four percent of delivery (Fig.~\ref{fig:scan}b).
 As $\fout$ rises from $0$ to $0.5$ at $\Tsw=10\,$s, the mean crossing time rises from $188$ to
 $575\,$s and the coefficient of variation from $0.63$ to $0.87$ (Fig.~\ref{fig:scan}c). The
 lengthened mean alone predicts $14{,}624\times$ at $\fout=0.4$, $\Tsw=10\,$s; the measured value
-is $32.1$. The two effects nearly cancel, and the residual is the observed gain. The same
-cancellation accounts for the small delivery cost: a cluster with
+is $32.1$: the spread of crossing times removes almost all of what the longer mean would give,
+and what remains is the observed gain. The same spread accounts for the small delivery cost: a cluster with
 $k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$ gains from the longer mean and is insensitive to the
 added variance. Both quantities follow the net drift of Fig.~\ref{fig:drift}a, so this subsection
 describes how waves act, not a property peculiar to them.
@@ -289,12 +293,14 @@ the crossing time at $\Tsw=10\,$s.}
 \subsection{Controlling variable}
 
 Over cluster sizes $N=1$--$3$, rebinding rates $\kappa=100$--$1000\,$s$^{-1}$ and single-bond
-off-rates spanning two decades, the gain is set by $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ alone
+off-rates spanning two decades, the gain is set mainly by $k^{\mathrm{ag}}_{\mathrm{off}}\tau$
 (Fig.~\ref{fig:gain}, Table~\ref{tab:gain}). Varying $k^{\mathrm{na}}_{\mathrm{off}}\tau$ from $2$ to $20$
 changes the gain from $2.06$ to $2.29$; varying $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ over the same range
 changes it from $2.3$ to $1.07$. Over $1266$ usable grid points the median gain is $1.61\times$,
-the maximum $2.36\times$, and $43$ points, all at $k^{\mathrm{na}}_{\mathrm{off}}\tau\lesssim0.3$, fall
-below $1.00\times$, the smallest being $0.95\times$. The synapse operates at
+the maximum $2.36\times$, and $43$ points fall below $1.00\times$, the smallest being
+$0.95\times$. All of them lie at $k^{\mathrm{ag}}_{\mathrm{off}}\tau\ge3.5$ and
+$k^{\mathrm{na}}_{\mathrm{off}}\tau\ge12$, where both ligands decay almost completely in transit and a
+longer journey costs both. The synapse operates at
 $k^{\mathrm{ag}}_{\mathrm{eff}}\tau=0.017$.
 
 \begin{table}[h]\centering\small
@@ -345,8 +351,8 @@ Jurkat & $0.11$ & $16.9\pm0.6$ & $0.980$ \\
 \begin{enumerate}\itemsep2pt
 \item WASP$^{-/-}$ discriminates $1.71\times$ worse than control, while delivering more
 ($0.960\to0.977$). The sign of the delivery change separates this from reduced signalling.
-\item CK666 leaves $\fout$ unchanged and is predicted to leave discrimination unchanged
-($1.02\times$). That perturbation has been performed \cite{kumari25}.
+\item CK666 leaves $\fout$ nearly unchanged and is predicted to change discrimination by
+$1.06\times$, within the spread between replicates. That perturbation has been performed \cite{kumari25}.
 \item The effect requires $\Tsw\lesssim\tau$; at $\Tsw=300\,$s it is $15.1$ against $14.2$.
 \item Jurkat cells differ in both the outward fraction and the waves themselves, and do not
 isolate the variable.
@@ -357,18 +363,18 @@ of anti-CD3, in control and WASP$^{-/-}$ cells; the predicted potency gap narrow
 
 \section{Scope and limitations}
 
-$\Tsw$ is unmeasured, and it sets how much of the zero-drift limit the waves reach: $103\%$ at
-$\Tsw=1\,$s and $31\%$ at $100\,$s. The quantity to measure is the length of a single outward run,
+$\Tsw$ is unmeasured, and it sets how much of the zero-drift limit the waves reach: within error of the limit at
+$\Tsw=1\,$s ($103\pm9\%$) and $31\%$ at $100\,$s. The quantity to measure is the length of a single outward run,
 $v\Tsw$, against the disc radius; the outward fraction, which is measured, fixes only the nominal
 net drift. Discrimination increases monotonically as $\Tsw$ falls, with no optimum, so the model
 supports tunability but not tuning.
 
 Outward waves are not an efficient way to reach low net drift, and the manuscript does not claim
-they are. At every nominal drift below $0.6$ they recover less than slowing the flow would
+they are. At nominal drift $0.6$ and below they recover less than slowing the flow would
 (Fig.~\ref{fig:drift}a). Their interest is that the outward fraction is a knob the cell is
 observed to turn, while the retrograde flow speed, which also supplies the load for the
-catch-bond step \cite{liu14,sibener18}, is not. Whether the synapse gains anything from
-bidirectionality beyond the net drift it produces is not supported by these simulations.
+catch-bond step \cite{liu14,sibener18}, is not. These simulations give no evidence that the synapse gains anything from bidirectionality beyond
+the net drift it produces.
 
 The simulation carries one transported species and omits size-based segregation, so it reproduces
 the transport of \cite{siokis18} but not its bull's-eye organisation. Whether reproducing the full
@@ -606,7 +612,10 @@ $0.309$; the simulation gives $14.2\to32.1$ with delivery $0.983\to0.963$.
 
 \section{Robustness of the gain}\label{app:robust}
 
-Across cluster models at $\fout=0.4$, $\Tsw=10\,$s the gain is $2.15$, $2.17$, $1.99$ and $1.72$
+The scans in this appendix predate the single placement convention of Sec.~\ref{sec:sim} and
+were run with clusters released on one ring at $0.94R$; their one-way baseline is $14.7$ rather
+than $14.2$, and the gains should be read to that accuracy. Across cluster models at $\fout=0.4$,
+$\Tsw=10\,$s the gain is $2.15$, $2.17$, $1.99$ and $1.72$
 at $N=2$ with $\kappa=100$, $224$, $500$ and $1000\,$s$^{-1}$ ($k^{\mathrm{na}}_{\mathrm{eff}}\tau=9.61$ to
 $1.00$). At $N=3$ and above, $k^{\mathrm{na}}_{\mathrm{eff}}\tau\le0.05$ and neither ligand decays
 appreciably, so discrimination is $1.00$ and the gain is undefined. Across single-bond rates the
