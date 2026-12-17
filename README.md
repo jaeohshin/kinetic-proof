@@ -1,7 +1,7 @@
 # kinetic-proof
 
-Spatial proofreading in the immunological synapse: does bidirectional
-transport sharpen ligand discrimination?
+Net inward transport sets spatial proofreading in the immunological
+synapse.
 
 ## What is here
 
@@ -13,11 +13,18 @@ The central negative result: the mature synapse runs at Peclet number
 square-root law of diffusive spatial proofreading, not the linear
 advective law. The advective hypothesis is stated, tested and rejected.
 
-The surviving positive result: **bidirectional** transport (outward
-anterograde actin waves interleaved with inward retrograde flow) raises
-discrimination 14.2 -> 32.1 at the measured outward fraction, at a cost
-of 2% of delivery. The gain is controlled by a single dimensionless
-group, k_off(agonist) * tau.
+The positive result: discrimination is set by the **net inward drift**,
+not by how that drift is produced. Slowing the flow and sending a
+fraction of clusters outward fall on one curve while the outward runs are
+short, rising from 14.2 at full drift to 59.2 at zero. Roughly 40% of TCR
+microclusters do move outward, carried by anterograde actin waves coupled
+through WASP, which places the synapse near zero net drift.
+
+Waves are not an efficient route to it: at the measured switching time
+they recover 71% of the zero-drift value, because the rim truncates long
+outward runs. Their interest is that the outward fraction is a knob the
+cell is observed to turn, while the flow speed, which also supplies the
+load for the catch-bond step, is not.
 
 The result survives a change of scoring. If arrival at the cSMAC ends
 signalling rather than reading it out, the quantity to score is the time
@@ -36,6 +43,7 @@ convention, the one in `src/score_engaged_time.py`.
 paper/     manuscript source (LaTeX) and compiled PDF
 figures/   figures, one PNG each
 src/       simulation kernels and analysis
+video/     transport.mp4, one-way against outward waves
 ```
 
 ## Scope

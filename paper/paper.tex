@@ -7,7 +7,7 @@
 \newcommand{\Pem}{\mathrm{Pe}}\newcommand{\Da}{\mathrm{Da}}
 \newcommand{\koff}{k_{\mathrm{off}}}\newcommand{\fout}{f_{\mathrm{out}}}
 \newcommand{\Tsw}{T_{\mathrm{sw}}}
-\title{\textbf{Bidirectional transport sharpens spatial proofreading\\in the immunological synapse}}
+\title{\textbf{Net inward transport sets spatial proofreading\\in the immunological synapse}}
 \author{}\date{Draft --- 17 December 2026}
 \begin{document}\maketitle\vspace{-2.4em}
 
@@ -15,33 +15,29 @@
 \textbf{Significance}\\[2pt]\noindent
 A T cell must pick out a few dangerous protein fragments from millions of harmless
 ones that stick almost as firmly. Part of the answer is geometry. The cell grips a fragment at
-the edge of its contact with another cell and drags it inward, reading the signal only at the
-centre. A weak grip lets go on the way, so the journey itself is the test. We find by simulation
-that the test sharpens when the cell sometimes carries its cargo outward instead of inward. These
-outward waves lengthen the journey and roughly double the cell's discrimination, while almost all
-of the strong fragments still arrive. Cells lacking the protein that drives the waves should
-discriminate measurably worse.
+the edge of its contact with another cell and drags it inward, reading the signal at the centre.
+A weak grip lets go on the way, so the journey is the test, and a slower one is stricter. We find
+by simulation that what sets the strictness is the net speed of that inward pull, not how the
+pull is made. A cell cannot switch the pull off, since it does other work, but it can send cargo
+back outward, and the protein WASP sets how much.
 \end{minipage}\end{center}
 \vspace{0.3em}
 
 \begin{abstract}\noindent
 Antigen-engaged receptor microclusters form at the rim of the immunological synapse and are
-carried to its centre, where signalling is terminated. The transit takes time, and short-lived
-complexes dissociate on the way, so the synapse performs spatial proofreading. Roughly $40\%$ of
-TCR microclusters in primary T cells move outward instead, carried by anterograde actin waves
-coupled through WASP. In an agent-based lattice model calibrated to measured flow speeds and
-diffusivities, the outward population raises discrimination from $14.2\pm0.6$ to $32.1\pm0.8$ at
-the reported outward fraction, while delivery of long-lived complexes falls from $0.983$ to
-$0.963$. The gain is the residual of two opposing effects: the mean crossing time rises from $188$
-to $430\,$s, and its coefficient of variation rises from $0.63$ to $0.83$. It is governed by a
-single dimensionless group, $k^{\mathrm{ag}}_{\mathrm{off}}\tau$, the decay of the agonist over the
-one-way crossing time; the gain is $2.2\times$ for $k^{\mathrm{ag}}_{\mathrm{off}}\tau\le0.03$ and falls to
-$1.07\times$ at $k^{\mathrm{ag}}_{\mathrm{off}}\tau=3$. The synapse operates at $0.017$. WASP$^{-/-}$ cells,
-which retain anterograde actin waves but lose receptor coupling to them, are predicted to
-discriminate $1.71\times$ worse while delivering slightly more; Arp2/3 inhibition, which leaves
-the outward fraction unchanged, is predicted to have no effect. The synapse's P\'eclet number is
-$2.1$, so its transport is diffusive and the discrimination follows the square-root law rather
-than its advective counterpart.
+carried to its centre, where signalling is terminated. The transit takes time, short-lived
+complexes dissociate on the way, and the synapse therefore performs spatial proofreading. Its
+P\'eclet number is $2.1$, so the transport is diffusive and discrimination follows the
+square-root law rather than its advective counterpart. In an agent-based lattice model calibrated
+to measured flow speeds and diffusivities, discrimination is set by the net inward drift and not
+by how that drift is produced: slowing the flow and reversing it for a fraction $\fout$ of the
+time fall on one curve while the outward runs are short, rising from $14.2\pm0.6$ at full drift
+to $59.2\pm2.7$ at zero. Roughly $40\%$ of TCR microclusters in primary T cells do move outward,
+carried by anterograde actin waves coupled through WASP, which places the synapse near zero net
+drift. Waves are not an efficient route to it: at $\Tsw=10\,$s they recover $71\%$ of the
+zero-drift value, because the rim truncates long outward runs. WASP$^{-/-}$ cells, which retain
+the waves but lose receptor coupling to them, are predicted to discriminate $1.71\times$ worse
+while delivering slightly more.
 \end{abstract}
 
 \begin{figure}[h]\centering
@@ -202,7 +198,36 @@ scaling laws.}
 \label{fig:abm}
 \end{figure}
 
-\section{Bidirectional transport}\label{sec:bidir}
+\section{Net transport}\label{sec:bidir}
+
+\subsection{Two routes, one variable}
+
+Discrimination is set by the net inward drift, not by how that drift is produced. Scaling the hop
+bias down and reversing it for a fraction $\fout$ of the time give the same discrimination at the
+same nominal net drift $v(1-2\fout)$ while the drift is large: $14.2\pm0.6$ against $14.3\pm0.4$
+at full drift, $17.4\pm0.6$ against $17.1\pm0.5$ at $0.8$ (Fig.~\ref{fig:drift}a). The two
+separate as the drift falls, and at zero nominal drift the slowed flow reaches $59.2\pm2.7$ while
+waves at $\Tsw=10\,$s reach $42.2\pm1.1$, $71\%$ of it.
+
+The shortfall is a boundary effect. At $\fout=0.5$ the discrimination depends on the length of a
+single outward run, $v\Tsw$: it is $61.1\pm5.4$ at $\Tsw=1\,$s, a run of $26\,$nm, against the
+zero-drift value of $59.2$, and falls to $18.5\pm0.5$ at $\Tsw=100\,$s, a run of $2.6\,\mu$m
+(Fig.~\ref{fig:drift}b). An outward run that would carry a cluster past the rim is truncated
+there, so alternation between two biased states rectifies into a residual inward drift, and only
+runs short against the disc recover the zero-drift limit.
+
+Slowing the flow is therefore the more effective route, and it is the one the cell does not have:
+retrograde flow also generates the load that the catch-bond step uses \cite{liu14,sibener18}. The
+outward fraction is the quantity observed to vary between genotypes \cite{kumari25}, and at the
+measured $\fout=0.43$ the synapse sits at $14\%$ of full net drift.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{drift.png}
+\caption{\textbf{(a)} Discrimination against net inward drift, reached by slowing the flow or by
+reversing it for a fraction of the time. \textbf{(b)} At $\fout=0.5$, discrimination against the
+length of one outward run.}
+\label{fig:drift}
+\end{figure}
 
 \subsection{Magnitude}
 
@@ -239,7 +264,9 @@ $575\,$s and the coefficient of variation from $0.63$ to $0.87$ (Fig.~\ref{fig:s
 lengthened mean alone predicts $14{,}624\times$ at $\fout=0.4$, $\Tsw=10\,$s; the measured value
 is $32.1$. The two effects nearly cancel, and the residual is the observed gain. The same
 cancellation accounts for the small delivery cost: a cluster with
-$k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$ gains from the longer mean and is insensitive to the added variance.
+$k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$ gains from the longer mean and is insensitive to the
+added variance. Both quantities follow the net drift of Fig.~\ref{fig:drift}a, so this subsection
+describes how waves act, not a property peculiar to them.
 
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{fig_scan.png}
@@ -285,8 +312,10 @@ $k^{\mathrm{na}}_{\mathrm{off}}\tau$.}
 
 \section{Predictions}
 
-The outward fraction is a measured quantity that differs between genotypes \cite{kumari25}, and
-WASP$^{-/-}$ perturbs it without changing the waves or the cluster speeds.
+The outward fraction is the term in the net drift that is measured, differs between genotypes
+\cite{kumari25}, and is perturbed by WASP$^{-/-}$ without changing the waves or the cluster
+speeds. The predictions below therefore test the net-drift dependence of
+Fig.~\ref{fig:drift}a through the one variable an experiment can move.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{lrrr}
@@ -318,8 +347,18 @@ of anti-CD3, in control and WASP$^{-/-}$ cells; the predicted potency gap narrow
 
 \section{Scope and limitations}
 
-$\Tsw$ is unmeasured and sets the magnitude of the effect. Discrimination increases monotonically
-as $\Tsw$ falls, with no optimum, so the model supports tunability but not tuning.
+$\Tsw$ is unmeasured, and it sets how much of the zero-drift limit the waves reach: $103\%$ at
+$\Tsw=1\,$s and $31\%$ at $100\,$s. The quantity to measure is the length of a single outward run,
+$v\Tsw$, against the disc radius; the outward fraction, which is measured, fixes only the nominal
+net drift. Discrimination increases monotonically as $\Tsw$ falls, with no optimum, so the model
+supports tunability but not tuning.
+
+Outward waves are not an efficient way to reach low net drift, and the manuscript does not claim
+they are. At every nominal drift below $0.6$ they recover less than slowing the flow would
+(Fig.~\ref{fig:drift}a). Their interest is that the outward fraction is a knob the cell is
+observed to turn, while the retrograde flow speed, which also supplies the load for the
+catch-bond step \cite{liu14,sibener18}, is not. Whether the synapse gains anything from
+bidirectionality beyond the net drift it produces is not supported by these simulations.
 
 The simulation carries one transported species and omits size-based segregation, so it reproduces
 the transport of \cite{siokis18} but not its bull's-eye organisation. Whether reproducing the full
