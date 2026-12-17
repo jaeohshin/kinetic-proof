@@ -17,15 +17,15 @@ carried to its centre, where signalling is terminated. The transit takes time, a
 complexes dissociate on the way, so the synapse performs spatial proofreading. Roughly $40\%$ of
 TCR microclusters in primary T cells move outward instead, carried by anterograde actin waves
 coupled through WASP. In an agent-based lattice model calibrated to measured flow speeds and
-diffusivities, the outward population raises discrimination from $14.7\pm0.3$ to $32.8\pm1.7$ at
+diffusivities, the outward population raises discrimination from $14.2\pm0.6$ to $32.1\pm0.8$ at
 the reported outward fraction, while delivery of long-lived complexes falls from $0.983$ to
-$0.962$. The gain is the residual of two opposing effects: the mean crossing time rises from $190$
-to $436\,$s, and its coefficient of variation rises from $0.62$ to $0.84$. It is governed by a
+$0.963$. The gain is the residual of two opposing effects: the mean crossing time rises from $188$
+to $430\,$s, and its coefficient of variation rises from $0.63$ to $0.83$. It is governed by a
 single dimensionless group, $k^{\mathrm{ag}}_{\mathrm{off}}\tau$, the decay of the agonist over the
 one-way crossing time; the gain is $2.2\times$ for $k^{\mathrm{ag}}_{\mathrm{off}}\tau\le0.03$ and falls to
-$1.05\times$ at $k^{\mathrm{ag}}_{\mathrm{off}}\tau=3$. The synapse operates at $0.018$. WASP$^{-/-}$ cells,
+$1.07\times$ at $k^{\mathrm{ag}}_{\mathrm{off}}\tau=3$. The synapse operates at $0.017$. WASP$^{-/-}$ cells,
 which retain anterograde actin waves but lose receptor coupling to them, are predicted to
-discriminate $1.75\times$ worse while delivering slightly more; Arp2/3 inhibition, which leaves
+discriminate $1.71\times$ worse while delivering slightly more; Arp2/3 inhibition, which leaves
 the outward fraction unchanged, is predicted to have no effect. The synapse's P\'eclet number is
 $2.1$, so its transport is diffusive and the discrimination follows the square-root law rather
 than its advective counterpart.
@@ -165,8 +165,8 @@ Appendix~\ref{app:sim} gives calibration, validation and performance.
 
 \subsection{Crossing time}
 
-With no unbinding, $2780$ clusters released at the rim reach the readout zone with mean $197\,$s,
-median $171\,$s and standard deviation $125\,$s, a coefficient of variation of $0.62$
+With no unbinding, $16{,}000$ clusters released at the rim reach the readout zone with mean
+$188\,$s, median $159\,$s and standard deviation $118\,$s, a coefficient of variation of $0.63$
 (Fig.~\ref{fig:abm}a). The continuum value $(R/v_R)\ln(R/r_c)=257\,$s is a single point within
 this distribution. Survival is therefore $\langle e^{-\koff t}\rangle$ rather than
 $e^{-\koff\langle t\rangle}$; at $\koff=0.02\,$s$^{-1}$ the two differ by $4.5\times$. All
@@ -178,7 +178,7 @@ The mean squared radial displacement grows as $t^{\alpha}$ with $\alpha=0.91$, $
 $0.86$ at radii $4.10$, $3.00$, $2.00$ and $1.05\,\mu$m (Fig.~\ref{fig:abm}b), against $1$ for
 diffusion and $2$ for ballistic motion. In $100\,$s the drift carries a cluster $0.56$ to
 $2.18\,\mu$m while diffusion spreads it $\sqrt{4D_ct}=4.90\,\mu$m. At the operating point the
-simulated discrimination is $15.9$, against $16.5$ from Eq.~\eqref{eq:sqrt} and $310.5$ from
+simulated discrimination is $14.2$, against $16.5$ from Eq.~\eqref{eq:sqrt} and $310.5$ from
 Eq.~\eqref{eq:adv} (Fig.~\ref{fig:abm}c).
 
 \begin{figure}[h]\centering
@@ -194,20 +194,20 @@ scaling laws.}
 \subsection{Magnitude}
 
 Discrimination rises monotonically in $\fout$ and in $1/\Tsw$ (Fig.~\ref{fig:scan}a,
-Table~\ref{tab:scan}). At $\fout=0.4$ and $\Tsw=10\,$s it is $32.8\pm1.7$ against $14.7\pm0.3$
-one-way. At $\Tsw=300\,$s, longer than the crossing time, the effect is $16.0\pm0.5$.
+Table~\ref{tab:scan}). At $\fout=0.4$ and $\Tsw=10\,$s it is $32.1\pm0.8$ against $14.2\pm0.6$
+one-way. At $\Tsw=300\,$s, longer than the crossing time, the effect is $15.1\pm0.3$.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{lrrrrr}
 \toprule
 $\fout$ & $\Tsw=3\,$s & $10\,$s & $30\,$s & $100\,$s & $300\,$s \\
 \midrule
-$0.0$ & \multicolumn{5}{c}{$14.7\pm0.3$} \\
-$0.1$ & $18.0\pm0.3$ & $17.4\pm0.7$ & $16.3\pm0.4$ & $15.4\pm0.5$ & $15.1\pm0.5$ \\
-$0.2$ & $23.3\pm1.0$ & $21.3\pm0.8$ & $18.5\pm0.4$ & $16.4\pm0.3$ & $15.4\pm0.3$ \\
-$0.3$ & $29.9\pm0.8$ & $26.2\pm0.7$ & $21.2\pm0.8$ & $16.7\pm0.2$ & $15.7\pm0.5$ \\
-$0.4$ & $41.3\pm2.5$ & $32.8\pm1.7$ & $23.7\pm0.6$ & $18.0\pm1.0$ & $16.0\pm0.5$ \\
-$0.5$ & $57.9\pm2.5$ & $43.2\pm4.0$ & $28.2\pm1.5$ & $19.7\pm0.5$ & $16.2\pm0.6$ \\
+$0.0$ & \multicolumn{5}{c}{$14.2\pm0.6$} \\
+$0.1$ & $17.8\pm0.7$ & $17.1\pm0.5$ & $15.8\pm0.5$ & $14.9\pm0.4$ & $14.5\pm0.6$ \\
+$0.2$ & $22.5\pm0.7$ & $20.4\pm0.6$ & $17.5\pm0.8$ & $15.5\pm0.3$ & $14.7\pm0.4$ \\
+$0.3$ & $29.4\pm1.4$ & $24.8\pm1.6$ & $20.1\pm0.8$ & $16.6\pm0.7$ & $15.2\pm0.5$ \\
+$0.4$ & $39.2\pm1.8$ & $32.1\pm0.8$ & $22.9\pm1.1$ & $17.5\pm0.5$ & $15.1\pm0.3$ \\
+$0.5$ & $56.4\pm3.9$ & $42.2\pm1.1$ & $26.7\pm0.9$ & $18.5\pm0.5$ & $15.6\pm0.5$ \\
 \bottomrule
 \end{tabular}
 \caption{Discrimination, mean $\pm$ s.d.\ over 8 seeds of 2000 clusters.}\label{tab:scan}
@@ -215,16 +215,16 @@ $0.5$ & $57.9\pm2.5$ & $43.2\pm4.0$ & $28.2\pm1.5$ & $19.7\pm0.5$ & $16.2\pm0.6$
 
 \subsection{Delivery}
 
-Delivery of agonist clusters is $0.983$ one-way, $0.962$ at $\fout=0.4$, $\Tsw=10\,$s, and
-$0.943$ at the most extreme setting tested ($\fout=0.5$, $\Tsw=3\,$s). A fourfold gain in
+Delivery of agonist clusters is $0.983$ one-way, $0.963$ at $\fout=0.4$, $\Tsw=10\,$s, and
+$0.942$ at the most extreme setting tested ($\fout=0.5$, $\Tsw=3\,$s). A fourfold gain in
 discrimination costs four percent of delivery (Fig.~\ref{fig:scan}b).
 
 \subsection{Mechanism}
 
-As $\fout$ rises from $0$ to $0.5$ at $\Tsw=10\,$s, the mean crossing time rises from $190$ to
-$593\,$s and the coefficient of variation from $0.62$ to $0.87$ (Fig.~\ref{fig:scan}c). The
-lengthened mean alone predicts $16{,}657\times$ at $\fout=0.4$, $\Tsw=10\,$s; the measured value
-is $32.8$. The two effects nearly cancel, and the residual is the observed gain. The same
+As $\fout$ rises from $0$ to $0.5$ at $\Tsw=10\,$s, the mean crossing time rises from $188$ to
+$575\,$s and the coefficient of variation from $0.63$ to $0.87$ (Fig.~\ref{fig:scan}c). The
+lengthened mean alone predicts $14{,}624\times$ at $\fout=0.4$, $\Tsw=10\,$s; the measured value
+is $32.1$. The two effects nearly cancel, and the residual is the observed gain. The same
 cancellation accounts for the small delivery cost: a cluster with
 $k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$ gains from the longer mean and is insensitive to the added variance.
 
@@ -241,22 +241,21 @@ the crossing time at $\Tsw=10\,$s.}
 Over cluster sizes $N=1$--$3$, rebinding rates $\kappa=100$--$1000\,$s$^{-1}$ and single-bond
 off-rates spanning two decades, the gain is set by $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ alone
 (Fig.~\ref{fig:gain}, Table~\ref{tab:gain}). Varying $k^{\mathrm{na}}_{\mathrm{off}}\tau$ from $2$ to $20$
-changes the gain from $2.21$ to $2.26$; varying $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ over the same range
-changes it from $2.2$ to $1.05$. Over $1168$ usable grid points the median gain is $1.65\times$,
-the maximum $4.10\times$, and none falls below $1.00\times$. The synapse operates at
-$k^{\mathrm{ag}}_{\mathrm{eff}}\tau=0.018$.
+changes the gain from $2.06$ to $2.29$; varying $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ over the same range
+changes it from $2.3$ to $1.07$. Over $1266$ usable grid points the median gain is $1.61\times$,
+the maximum $2.36\times$, and $43$ points, all at $k^{\mathrm{na}}_{\mathrm{off}}\tau\lesssim0.3$, fall
+below $1.00\times$, the smallest being $0.95\times$. The synapse operates at
+$k^{\mathrm{ag}}_{\mathrm{eff}}\tau=0.017$.
 
 \begin{table}[h]\centering\small
 \begin{tabular}{lrrrr}
 \toprule
 $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ & $k^{\mathrm{na}}_{\mathrm{off}}\tau=2$ & $5$ & $10$ & $20$ \\
 \midrule
-$0.01$ & $1.99$ & $2.21$ & $2.22$ & $2.26$ \\
-$0.03$ & $1.94$ & $2.16$ & $2.17$ & $2.21$ \\
-$0.10$ & $1.81$ & $2.01$ & $2.02$ & $2.05$ \\
-$0.30$ & $1.54$ & $1.71$ & $1.73$ & $1.75$ \\
-$1.00$ & $1.16$ & $1.29$ & $1.30$ & $1.32$ \\
-$3.00$ & --- & $1.04$ & $1.05$ & $1.07$ \\
+$0.01$ & $2.06$ & $2.31$ & $2.34$ & $2.29$ \\
+$0.10$ & $1.86$ & $2.09$ & $2.12$ & $2.07$ \\
+$1.00$ & $1.17$ & $1.32$ & $1.33$ & $1.30$ \\
+$3.00$ & --- & $1.05$ & $1.07$ & $1.04$ \\
 \bottomrule
 \end{tabular}
 \caption{Gain at $\fout=0.4$, $\Tsw=10\,$s, relative to one-way transport at the same
@@ -281,10 +280,10 @@ WASP$^{-/-}$ perturbs it without changing the waves or the cluster speeds.
 \toprule
 condition & $\fout$ \cite{kumari25} & discrimination & delivery \\
 \midrule
-primary CD8$^+$ control & $0.43$ & $37.2\pm1.6$ & $0.959$ \\
-CK666 (Arp2/3 inhibited) & $0.45$ & $38.2\pm1.6$ & $0.957$ \\
-WASP$^{-/-}$ & $0.19$ & $21.3\pm0.5$ & $0.976$ \\
-Jurkat & $0.11$ & $18.7\pm0.4$ & $0.979$ \\
+primary CD8$^+$ control & $0.43$ & $34.0\pm1.4$ & $0.960$ \\
+CK666 (Arp2/3 inhibited) & $0.45$ & $36.2\pm1.5$ & $0.957$ \\
+WASP$^{-/-}$ & $0.19$ & $19.9\pm0.6$ & $0.977$ \\
+Jurkat & $0.11$ & $16.9\pm0.6$ & $0.980$ \\
 \bottomrule
 \end{tabular}
 \caption{Predictions at $\Tsw=10\,$s and the operating point of Table~\ref{tab:par}.}
@@ -292,17 +291,17 @@ Jurkat & $0.11$ & $18.7\pm0.4$ & $0.979$ \\
 \end{table}
 
 \begin{enumerate}\itemsep2pt
-\item WASP$^{-/-}$ discriminates $1.75\times$ worse than control, while delivering more
-($0.959\to0.976$). The sign of the delivery change separates this from reduced signalling.
+\item WASP$^{-/-}$ discriminates $1.71\times$ worse than control, while delivering more
+($0.960\to0.977$). The sign of the delivery change separates this from reduced signalling.
 \item CK666 leaves $\fout$ unchanged and is predicted to leave discrimination unchanged
 ($1.02\times$). That perturbation has been performed \cite{kumari25}.
-\item The effect requires $\Tsw\lesssim\tau$; at $\Tsw=300\,$s it is $16.0$ against $14.7$.
+\item The effect requires $\Tsw\lesssim\tau$; at $\Tsw=300\,$s it is $15.1$ against $14.2$.
 \item Jurkat cells differ in both the outward fraction and the waves themselves, and do not
 isolate the variable.
 \end{enumerate}
 
 The corresponding experiment is the assay of \cite{kumari25} with a pMHC potency series in place
-of anti-CD3, in control and WASP$^{-/-}$ cells; the predicted potency gap narrows by $1.75\times$.
+of anti-CD3, in control and WASP$^{-/-}$ cells; the predicted potency gap narrows by $1.71\times$.
 
 \section{Scope and limitations}
 
@@ -318,11 +317,30 @@ Off-rates are force-independent here. Catch-bond behaviour under actin-driven lo
 local flow speed, which is not modelled.
 
 Arrival at the cSMAC is scored as the productive outcome, while the cSMAC is also where
-signalling terminates \cite{varma06}. Under the alternative reading, in which the output is the
-interval a complex stays engaged before arrival, bidirectional transport acts in the same
-direction, since it lengthens that interval for surviving complexes; but the quantity scored
-would be accumulated engaged time rather than delivered fraction, and the gain has not been
-computed for it.
+signalling terminates \cite{varma06}. Under the alternative reading, the output is the interval a
+complex stays engaged before arrival, $S(k)=\langle\min(t_{\mathrm{off}},T)\rangle
+=(1-\langle e^{-kT}\rangle)/k$, and discrimination is $S(k^{\mathrm{ag}})/S(k^{\mathrm{na}})$;
+both scorings equal $1$ for instantaneous transport, so they are directly comparable. The
+conclusion is unchanged. Across all $26$ transport conditions the two move together: one-way
+gives $4.47$ against $14.2$, and $\fout=0.4$, $\Tsw=10\,$s gives $9.62$, a gain of
+$2.15\times$ against $2.26\times$ (Fig.~\ref{fig:score}); for the experimental conditions of
+Table~\ref{tab:pred} the control-to-WASP$^{-/-}$ ratio is $1.69\times$ against $1.71\times$.
+
+The absolute level differs, and in a way worth stating. Because
+$k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$, the agonist's engaged time saturates at $\langle
+T\rangle$, so discrimination is capped at $k^{\mathrm{na}}_{\mathrm{eff}}\langle T\rangle=4.21$
+one-way, against an equilibrium ratio of $251$. Under this reading transport costs
+discrimination rather than creating it, the gain reduces to the ratio of mean crossing times, and
+the cancellation between a longer mean and a wider spread does not arise. Which reading applies
+is an experimental question this model does not settle.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{scoring.png}
+\caption{\textbf{(a)} Gain from bidirectional transport under the two scorings. \textbf{(b)}
+Absolute discrimination against mean crossing time; engaged time follows the ceiling
+$k^{\mathrm{na}}_{\mathrm{eff}}\langle T\rangle$.}
+\label{fig:score}
+\end{figure}
 
 Parameters derive from supported-bilayer experiments. This matters for cluster diffusivity: the
 measured $D\propto1/N$ scaling for membrane-bound oligomers \cite{foley21} is attributed to
@@ -513,7 +531,7 @@ $\Tsw=10$, $30$ and $100\,$s.
 
 The continuum solution overstates both the gain and its cost. It gives a spatial factor of $9.44$
 one-way rising to $143.6$ at $\fout=0.4$, $\Tsw=10\,$s, with delivery falling from $0.977$ to
-$0.309$; the simulation gives $14.7\to32.8$ with delivery $0.983\to0.962$.
+$0.309$; the simulation gives $14.2\to32.1$ with delivery $0.983\to0.963$.
 
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{bidirectional.png}
