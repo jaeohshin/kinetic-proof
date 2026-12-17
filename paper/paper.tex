@@ -78,6 +78,16 @@ activation cluster, where signalling terminates
 \cite{kaizuka07,demond08}; the architecture has been modelled in detail
 \cite{siokis18,hartman11,dustin11}.
 
+That this transport regulates signalling is established. Microclusters mechanically trapped at
+the periphery by nanofabricated barriers signal for longer \cite{mossman05}. The cSMAC both
+terminates and sustains signalling depending on ligand quality: a weak agonist that forms a
+cSMAC poorly stimulates more than the wild-type ligand, and cSMAC formation lowers the
+integrated signal of long-lived ligands \cite{cemerski07,cemerski08}. An agent-based model of
+the same architecture has proposed centripetal flow as a modulator of effective affinity
+\cite{siokis20}. None of these treats the transit as a proofreading step, asks what scaling law
+the discrimination obeys, or compares ligands of different lifetime under changed transport,
+which is what is done here.
+
 Transport in primary T cells is not purely centripetal. Anterograde actin waves propagate outward
 from the synapse centre and carry TCR microclusters with them, so that $0.43\pm0.04$ of motile
 receptors move away from the cSMAC \cite{kumari25}. The coupling requires WASP: in WASP$^{-/-}$
@@ -369,8 +379,11 @@ Off-rates are force-independent here. Catch-bond behaviour under actin-driven lo
 local flow speed, which is not modelled.
 
 Arrival at the cSMAC is scored as the productive outcome, while the cSMAC is also where
-signalling terminates \cite{varma06}. Under the alternative reading, the output is the interval a
-complex stays engaged before arrival, $S(k)=\langle\min(t_{\mathrm{off}},T)\rangle
+signalling terminates \cite{varma06}. Which applies is known to depend on ligand quality: the
+cSMAC lowers the integrated signal of long-lived ligands and raises that of weak ones
+\cite{cemerski08}, so the two scorings below are the two limits of one system rather than
+competing hypotheses. Under the second, the output is the interval a complex stays engaged
+before arrival, $S(k)=\langle\min(t_{\mathrm{off}},T)\rangle
 =(1-\langle e^{-kT}\rangle)/k$, and discrimination is $S(k^{\mathrm{ag}})/S(k^{\mathrm{na}})$;
 both scorings equal $1$ for instantaneous transport, so they are directly comparable. The
 conclusion is unchanged. Across all $26$ transport conditions the two move together: one-way
@@ -383,8 +396,9 @@ $k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$, the agonist's engaged time saturates a
 T\rangle$, so discrimination is capped at $k^{\mathrm{na}}_{\mathrm{eff}}\langle T\rangle=4.21$
 one-way, against an equilibrium ratio of $251$. Under this reading transport costs
 discrimination rather than creating it, the gain reduces to the ratio of mean crossing times, and
-the cancellation between a longer mean and a wider spread does not arise. Which reading applies
-is an experimental question this model does not settle.
+the cancellation between a longer mean and a wider spread does not arise. Where a given ligand
+sits between the two limits is set by the balance described in \cite{cemerski08}, which this
+model does not contain.
 
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{scoring.png}
@@ -626,5 +640,9 @@ $k^{\mathrm{ag}}_{\mathrm{off}}=0.005\,$s$^{-1}$ and $1.02$ at $0.020\,$s$^{-1}$
 \bibitem{liu14} B.~Liu, W.~Chen, B.~D. Evavold and C.~Zhu, \emph{Accumulation of dynamic catch bonds between TCR and agonist peptide-MHC triggers T cell signaling}, Cell \textbf{157}, 357 (2014). \href{https://doi.org/10.1016/j.cell.2014.02.053}{10.1016/j.cell.2014.02.053}
 \bibitem{choudhuri05} K.~Choudhuri, D.~Wiseman, M.~H. Brown, K.~Gould and P.~A. van der Merwe, \emph{T-cell receptor triggering is critically dependent on the dimensions of its peptide-MHC ligand}, Nature \textbf{436}, 578 (2005). \href{https://doi.org/10.1038/nature03843}{10.1038/nature03843}
 \bibitem{davis06} S.~J. Davis and P.~A. van der Merwe, \emph{The kinetic-segregation model: TCR triggering and beyond}, Nat. Immunol. \textbf{7}, 803 (2006). \href{https://doi.org/10.1038/ni1369}{10.1038/ni1369}
+\bibitem{mossman05} K.~D. Mossman, G.~Campi, J.~T. Groves and M.~L. Dustin, \emph{Altered TCR signaling from geometrically repatterned immunological synapses}, Science \textbf{310}, 1191 (2005). \href{https://doi.org/10.1126/science.1119238}{10.1126/science.1119238}
+\bibitem{cemerski07} S.~\v{C}emerski, J.~Das, J.~Locasale \emph{et al.}, \emph{The stimulatory potency of T cell antigens is influenced by the formation of the immunological synapse}, Immunity \textbf{26}, 345 (2007). \href{https://doi.org/10.1016/j.immuni.2007.01.013}{10.1016/j.immuni.2007.01.013}
+\bibitem{cemerski08} S.~\v{C}emerski, J.~Das, E.~Giurisato \emph{et al.}, \emph{The balance between T cell receptor signaling and degradation at the center of the immunological synapse is determined by antigen quality}, Immunity \textbf{29}, 414 (2008). \href{https://doi.org/10.1016/j.immuni.2008.06.014}{10.1016/j.immuni.2008.06.014}
+\bibitem{siokis20} A.~Siokis, P.~A. Robert and M.~Meyer-Hermann, \emph{Agent-based modeling of T cell receptor cooperativity}, Int. J. Mol. Sci. \textbf{21}, 6473 (2020). \href{https://doi.org/10.3390/ijms21186473}{10.3390/ijms21186473}
 \end{thebibliography}
 \end{document}

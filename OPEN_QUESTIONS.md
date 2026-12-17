@@ -54,23 +54,38 @@ Where: Section 4, "Motion and scaling law".
 To settle: compare against the radial correction of Appendix B rather
 than against the 1D law.
 
-## 4. Two scorings, both defensible
+## 4. Two scorings, and where a ligand sits between them
 
 The manuscript scores the fraction of complexes still bound on arrival at
-the cSMAC. But the cSMAC is also where signalling terminates, so the
-output might instead be the time a complex stays engaged before arriving.
+the cSMAC. The cSMAC is also where signalling terminates, so the output
+might instead be the time a complex stays engaged before arriving.
+
+This is not an open hypothesis: Cemerski et al. 2008 showed that which
+applies depends on ligand quality, the cSMAC lowering the integrated
+signal of long-lived ligands and raising that of weak ones. The two
+scorings here are therefore the two limits of one system.
 
 Both are computed. They agree on direction and nearly on magnitude (gain
 2.26x vs 2.15x at the measured outward fraction; control-to-WASP ratio
-1.71x vs 1.69x). They disagree on absolute level: engaged time is capped
-at k_off(non-agonist) * <T> = 4.21, against an equilibrium ratio of 251,
-so under that reading transport costs discrimination rather than creating
-it.
+1.71x vs 1.69x) and disagree on absolute level: engaged time is capped at
+k_off(non-agonist) * <T> = 4.21, against an equilibrium ratio of 251.
 
 Where: Section 7; Figure 6; `src/score_engaged_time.py`.
 
-To settle: an experiment that distinguishes signal accumulated during
-transit from signal read at arrival.
+To settle: a model that contains the signalling-degradation balance of
+Cemerski 2008, so that a ligand's position between the two limits is
+computed rather than assumed.
+
+## 4a. What the prior work already covers
+
+Reviewers will ask. Mossman et al. 2005 showed that microclusters trapped
+at the periphery signal for longer; Cemerski 2007 and 2008 showed that a
+weak agonist forming a cSMAC poorly stimulates more than wild-type, with
+a continuum model; Siokis 2020 proposed centripetal flow as an affinity
+modulator in an agent-based model. None computes ligand discrimination
+as a function of transport, names the scaling law it obeys, or compares
+ligands of different lifetime under changed transport. That boundary is
+stated in Section 1 and should stay there.
 
 ## 5. The 2D off-rate ranking is contested, and the model depends on it
 
