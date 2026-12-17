@@ -53,3 +53,7 @@ replicate takes about 0.05 s.
 pip install numpy numba matplotlib scipy
 python -c "import src.abm"
 ```
+
+## Open questions
+
+What is unresolved, and what would settle each item: `OPEN_QUESTIONS.md`.
