@@ -1,0 +1,560 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\usepackage{caption}\captionsetup{font=small,labelfont=bf}
+\newcommand{\Pem}{\mathrm{Pe}}\newcommand{\Da}{\mathrm{Da}}
+\newcommand{\koff}{k_{\mathrm{off}}}\newcommand{\fout}{f_{\mathrm{out}}}
+\newcommand{\Tsw}{T_{\mathrm{sw}}}
+\title{\textbf{Bidirectional transport sharpens spatial proofreading\\in the immunological synapse}}
+\author{}\date{Draft --- 17 December 2026}
+\begin{document}\maketitle\vspace{-2.4em}
+
+\begin{abstract}\noindent
+Antigen-engaged receptor microclusters form at the rim of the immunological synapse and are
+carried to its centre, where signalling is terminated. The transit takes time, and short-lived
+complexes dissociate on the way, so the synapse performs spatial proofreading. Roughly $40\%$ of
+TCR microclusters in primary T cells move outward instead, carried by anterograde actin waves
+coupled through WASP. In an agent-based lattice model calibrated to measured flow speeds and
+diffusivities, the outward population raises discrimination from $14.7\pm0.3$ to $32.8\pm1.7$ at
+the reported outward fraction, while delivery of long-lived complexes falls from $0.983$ to
+$0.962$. The gain is the residual of two opposing effects: the mean crossing time rises from $190$
+to $436\,$s, and its coefficient of variation rises from $0.62$ to $0.84$. It is governed by a
+single dimensionless group, $k^{\mathrm{ag}}_{\mathrm{off}}\tau$, the decay of the agonist over the
+one-way crossing time; the gain is $2.2\times$ for $k^{\mathrm{ag}}_{\mathrm{off}}\tau\le0.03$ and falls to
+$1.05\times$ at $k^{\mathrm{ag}}_{\mathrm{off}}\tau=3$. The synapse operates at $0.018$. WASP$^{-/-}$ cells,
+which retain anterograde actin waves but lose receptor coupling to them, are predicted to
+discriminate $1.75\times$ worse while delivering slightly more; Arp2/3 inhibition, which leaves
+the outward fraction unchanged, is predicted to have no effect. The synapse's P\'eclet number is
+$2.1$, so its transport is diffusive and the discrimination follows the square-root law rather
+than its advective counterpart.
+\end{abstract}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_toc.png}
+\caption{Receptor--ligand clusters form at the rim and are carried toward a central readout zone.
+Non-agonist clusters (red) dissociate on the way; agonist clusters (blue) survive. Outward
+anterograde waves lengthen the journey, so more non-agonist clusters dissociate before arrival.
+Traces are single runs of the model of Sec.~\ref{sec:sim}; the discrimination values are from the
+full scan of Sec.~\ref{sec:bidir}.}
+\label{fig:toc}
+\end{figure}
+
+\section{Background}
+
+A T cell separates agonist peptide--MHC from a large excess of self peptides that bind its
+receptor with similar affinity. Kinetic proofreading accounts for part of this: a chain of
+reversible steps between binding and commitment amplifies differences in bond lifetime
+\cite{hopfield74,ninio75,mckeithan95}. Such schemes are local, reading one bond at one place.
+
+Binding and activation are distinct. A pMHC can engage the receptor without triggering it: the
+6BJ3 and 6BJ8 complexes bind comparably and differ in signalling \cite{sibener18}. Triggering
+requires, beyond binding, size-based exclusion of the phosphatase CD45 from the close-contact
+zone \cite{choudhuri05,davis06} and force-dependent bond lifetime, agonist complexes forming
+catch bonds that lengthen under piconewton load while non-agonist complexes slip
+\cite{liu14,sibener18}. What follows treats the lifetime-dependent component of discrimination,
+upstream of those steps: complexes carry a force-independent off-rate, and the quantity computed
+is the fraction surviving transport, not an activation probability.
+
+Spatial proofreading obtains discrimination without dedicated machinery, by separating the place
+where a complex forms from the place where it is read out; the transit between them is the delay
+\cite{galstyan20}. A thermodynamically consistent reaction--diffusion treatment of the same idea
+has been given recently \cite{rossi26}. Both treat transport as diffusive.
+
+The immunological synapse separates binding from readout in this way. Engaged receptors nucleate
+microclusters at the periphery, signal there, and move inward to the central supramolecular
+activation cluster, where signalling terminates
+\cite{monks98,grakoui99,yokosuka05,varma06}. Transport is driven by centripetal F-actin flow
+\cite{kaizuka07,demond08}; the architecture has been modelled in detail
+\cite{siokis18,hartman11,dustin11}.
+
+Transport in primary T cells is not purely centripetal. Anterograde actin waves propagate outward
+from the synapse centre and carry TCR microclusters with them, so that $0.43\pm0.04$ of motile
+receptors move away from the cSMAC \cite{kumari25}. The coupling requires WASP: in WASP$^{-/-}$
+cells the anterograde actin fraction is unchanged at $0.49\pm0.02$ while the anterograde TCR
+fraction falls to $0.19\pm0.03$, with cluster speeds unchanged. Arp2/3 inhibition by CK666 leaves
+the TCR outward fraction at $0.45\pm0.03$. In Jurkat cells both the waves and the outward receptor
+fraction are largely absent ($0.21\pm0.02$ and $0.11\pm0.03$). The experiments used anti-CD3
+agonist antibodies, so they contain no ligand discrimination, and the consequences for affinity
+discrimination are stated there as open.
+
+\section{System and parameters}
+
+The mature synapse is a disc of radius $R=4.9\,\mu$m with a central readout zone of radius
+$r_c=1.25\,\mu$m. Complexes form near the rim and are carried inward at a speed growing with
+radius, $v(r)=v_R\,r/R$ with $v_R=26\,$nm\,s$^{-1}$. Bound complexes diffuse with
+$D_c=0.06\,\mu$m$^2$s$^{-1}$ and unbind at rates differing between agonist and non-agonist
+(Table~\ref{tab:par}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{llr}
+\toprule
+symbol & meaning & value \\
+\midrule
+$R$ & synapse radius & $4.9\,\mu$m \\
+$r_c$ & cSMAC readout radius & $1.25\,\mu$m \\
+$a$ & lattice spacing & $70\,$nm \\
+$v_R$ & inward flow speed at the rim & $26\,$nm s$^{-1}$ \\
+$D_c$ & diffusivity of a bound complex & $0.06\,\mu$m$^2$ s$^{-1}$ \\
+$k^{\mathrm{ag}}_{\mathrm{off}}$, $k^{\mathrm{na}}_{\mathrm{off}}$ & single-bond off-rates & $0.1$, $1.6\,$s$^{-1}$ \\
+$N$, $\kappa$ & bonds per cluster, intra-cluster rebinding rate & $2$, $224\,$s$^{-1}$ \\
+$k^{\mathrm{ag}}_{\mathrm{eff}}$, $k^{\mathrm{na}}_{\mathrm{eff}}$ & cluster effective off-rates & $8.9\times10^{-5}$, $2.2\times10^{-2}\,$s$^{-1}$ \\
+$\fout$ & fraction of clusters moving outward & $0.43\pm0.04$ \cite{kumari25} \\
+$\Tsw$ & wave switching time & unmeasured \\
+\bottomrule
+\end{tabular}
+\caption{Parameters. Geometry and rates follow \cite{siokis18} except where noted; cluster
+effective off-rates are derived in Appendix~\ref{app:cluster}.}\label{tab:par}
+\end{table}
+
+Two parameter choices carry known uncertainty. First, 2D off-rates are contested. Micropipette
+adhesion-frequency measurements at $37^\circ$C give $10.8\,$s$^{-1}$ for the OVA agonist against
+$1.3$ and $2.6\,$s$^{-1}$ for the G4 and R4 non-agonists, so the agonist unbinds faster, and
+$2727\times$ of the $650\times$ affinity range sits in the on-rate \cite{huang10}. Force-free
+single-molecule imaging on supported bilayers gives dwell times of $5$ and $54\,$s for two TCRs,
+i.e.\ $0.19$ and $0.019\,$s$^{-1}$, ranking with potency \cite{odonoghue13}. The values in
+Table~\ref{tab:par} follow the latter. The two assays differ in applied load, and
+agonist complexes are the ones whose lifetime rises with force \cite{liu14,sibener18}, so the
+ranking is not expected to be load-independent. The mechanism below requires
+$\Delta k=k^{\mathrm{na}}_{\mathrm{off}}-k^{\mathrm{ag}}_{\mathrm{off}}>0$ and is falsified if the micropipette ranking
+holds in an intact synapse. Second, $\kappa=224\,$s$^{-1}$ corresponds, through
+$\kappa=A_ck_{\mathrm{on}}/A_{\mathrm{confine}}$ with the measured 2D on-rate
+$A_ck_{\mathrm{on}}=1.2\times10^{-2}\,\mu$m$^4$s$^{-1}$ \cite{huang10}, to a partner spacing of
+$7.3\,$nm and a density of $1.9\times10^{4}\,\mu$m$^{-2}$, at the upper end of reported
+microcluster densities (Appendix~\ref{app:cluster}).
+
+\section{Transport regime}
+
+For a complex formed at $x=0$, carried toward $x=L$ at speed $v$, diffusing with $D$ and unbinding
+at $\koff$, discrimination is controlled by $\Pem=vL/D$ and $\Da_S=\koff L^2/D$, with two limits
+(Appendix~\ref{app:1d}):
+\begin{align}
+\Pem\to0:&\quad \ln(\eta/\eta_{\mathrm{eq}})\simeq\sqrt{k^{\mathrm{na}}\tau}-\sqrt{k^{\mathrm{ag}}\tau},\qquad\tau=L^2/D,
+\label{eq:sqrt}\\
+\Pem\gg\sqrt{\Da}:&\quad \ln(\eta/\eta_{\mathrm{eq}})\simeq\Delta k\,\tau,\qquad\tau=L/v.
+\label{eq:adv}
+\end{align}
+Eq.~\eqref{eq:sqrt} is the diffusive law \cite{galstyan20}. In Eq.~\eqref{eq:adv} the exponent is
+linear in the off-rate difference rather than in the difference of square roots, because directed
+transport maps elapsed time monotonically onto position while diffusion permits return and
+rebinding.
+
+The synapse parameters give
+\begin{equation}
+\Pem=\frac{v_R R}{D_c}=\frac{0.026\times4.9}{0.06}=2.1 .
+\label{eq:Pe}
+\end{equation}
+Sampling the measured ranges of all three quantities ($v\in[15,60]\,$nm\,s$^{-1}$,
+$R\in[4,6]\,\mu$m, $D\in[0.025,0.110]\,\mu$m$^2$s$^{-1}$, $2\times10^5$ uniform samples) gives a
+median $\Pem$ of $2.8$, a $10$--$90\%$ interval of $[1.3,6.0]$, a maximum of $14.1$, and
+$P(\Pem>10)=0.9\%$. Eq.~\eqref{eq:sqrt} applies; Eq.~\eqref{eq:adv} does not.
+Appendix~\ref{app:regime} gives the behaviour under changes of $v$ and $D$.
+
+\section{Simulation}\label{sec:sim}
+
+\subsection{Model}
+
+Clusters occupy a $140\times140$ lattice of $70\,$nm sites filling a disc of radius $4.9\,\mu$m,
+with excluded volume. Each cluster carries $n\le N$ bonds breaking at $n\koff$ and rebinding at
+$(N-n)\kappa$, and is removed when $n$ reaches zero. Each cluster is in a retrograde state, with
+inward hop bias $\beta\,r/R$, or an anterograde state with the sign reversed, switching at rates
+set by $\fout$ and $\Tsw$. Clusters are absorbed at $r<r_c$. Hop attempts occur at
+$k_{\mathrm{hop}}=D_c/a^2=12.24\,$s$^{-1}$, giving a sweep time of $81.7\,$ms.
+Appendix~\ref{app:sim} gives calibration, validation and performance.
+
+\subsection{Crossing time}
+
+With no unbinding, $2780$ clusters released at the rim reach the readout zone with mean $197\,$s,
+median $171\,$s and standard deviation $125\,$s, a coefficient of variation of $0.62$
+(Fig.~\ref{fig:abm}a). The continuum value $(R/v_R)\ln(R/r_c)=257\,$s is a single point within
+this distribution. Survival is therefore $\langle e^{-\koff t}\rangle$ rather than
+$e^{-\koff\langle t\rangle}$; at $\koff=0.02\,$s$^{-1}$ the two differ by $4.5\times$. All
+survival probabilities below are averages over the measured crossing-time distribution.
+
+\subsection{Motion and scaling law}
+
+The mean squared radial displacement grows as $t^{\alpha}$ with $\alpha=0.91$, $0.87$, $0.84$ and
+$0.86$ at radii $4.10$, $3.00$, $2.00$ and $1.05\,\mu$m (Fig.~\ref{fig:abm}b), against $1$ for
+diffusion and $2$ for ballistic motion. In $100\,$s the drift carries a cluster $0.56$ to
+$2.18\,\mu$m while diffusion spreads it $\sqrt{4D_ct}=4.90\,\mu$m. At the operating point the
+simulated discrimination is $15.9$, against $16.5$ from Eq.~\eqref{eq:sqrt} and $310.5$ from
+Eq.~\eqref{eq:adv} (Fig.~\ref{fig:abm}c).
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{abm_results.png}
+\caption{\textbf{(a)} Crossing-time distribution against the single continuum value.
+\textbf{(b)} Motion exponent by radius. \textbf{(c)} Simulated discrimination against the two
+scaling laws.}
+\label{fig:abm}
+\end{figure}
+
+\section{Bidirectional transport}\label{sec:bidir}
+
+\subsection{Magnitude}
+
+Discrimination rises monotonically in $\fout$ and in $1/\Tsw$ (Fig.~\ref{fig:scan}a,
+Table~\ref{tab:scan}). At $\fout=0.4$ and $\Tsw=10\,$s it is $32.8\pm1.7$ against $14.7\pm0.3$
+one-way. At $\Tsw=300\,$s, longer than the crossing time, the effect is $16.0\pm0.5$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+$\fout$ & $\Tsw=3\,$s & $10\,$s & $30\,$s & $100\,$s & $300\,$s \\
+\midrule
+$0.0$ & \multicolumn{5}{c}{$14.7\pm0.3$} \\
+$0.1$ & $18.0\pm0.3$ & $17.4\pm0.7$ & $16.3\pm0.4$ & $15.4\pm0.5$ & $15.1\pm0.5$ \\
+$0.2$ & $23.3\pm1.0$ & $21.3\pm0.8$ & $18.5\pm0.4$ & $16.4\pm0.3$ & $15.4\pm0.3$ \\
+$0.3$ & $29.9\pm0.8$ & $26.2\pm0.7$ & $21.2\pm0.8$ & $16.7\pm0.2$ & $15.7\pm0.5$ \\
+$0.4$ & $41.3\pm2.5$ & $32.8\pm1.7$ & $23.7\pm0.6$ & $18.0\pm1.0$ & $16.0\pm0.5$ \\
+$0.5$ & $57.9\pm2.5$ & $43.2\pm4.0$ & $28.2\pm1.5$ & $19.7\pm0.5$ & $16.2\pm0.6$ \\
+\bottomrule
+\end{tabular}
+\caption{Discrimination, mean $\pm$ s.d.\ over 8 seeds of 2000 clusters.}\label{tab:scan}
+\end{table}
+
+\subsection{Delivery}
+
+Delivery of agonist clusters is $0.983$ one-way, $0.962$ at $\fout=0.4$, $\Tsw=10\,$s, and
+$0.943$ at the most extreme setting tested ($\fout=0.5$, $\Tsw=3\,$s). A fourfold gain in
+discrimination costs four percent of delivery (Fig.~\ref{fig:scan}b).
+
+\subsection{Mechanism}
+
+As $\fout$ rises from $0$ to $0.5$ at $\Tsw=10\,$s, the mean crossing time rises from $190$ to
+$593\,$s and the coefficient of variation from $0.62$ to $0.87$ (Fig.~\ref{fig:scan}c). The
+lengthened mean alone predicts $16{,}657\times$ at $\fout=0.4$, $\Tsw=10\,$s; the measured value
+is $32.8$. The two effects nearly cancel, and the residual is the observed gain. The same
+cancellation accounts for the small delivery cost: a cluster with
+$k^{\mathrm{ag}}_{\mathrm{eff}}\tau\ll1$ gains from the longer mean and is insensitive to the added variance.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_scan.png}
+\caption{\textbf{(a)} Discrimination against outward fraction for five switching times.
+\textbf{(b)} Discrimination against delivery. \textbf{(c)} Mean and coefficient of variation of
+the crossing time at $\Tsw=10\,$s.}
+\label{fig:scan}
+\end{figure}
+
+\subsection{Controlling variable}
+
+Over cluster sizes $N=1$--$3$, rebinding rates $\kappa=100$--$1000\,$s$^{-1}$ and single-bond
+off-rates spanning two decades, the gain is set by $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ alone
+(Fig.~\ref{fig:gain}, Table~\ref{tab:gain}). Varying $k^{\mathrm{na}}_{\mathrm{off}}\tau$ from $2$ to $20$
+changes the gain from $2.21$ to $2.26$; varying $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ over the same range
+changes it from $2.2$ to $1.05$. Over $1168$ usable grid points the median gain is $1.65\times$,
+the maximum $4.10\times$, and none falls below $1.00\times$. The synapse operates at
+$k^{\mathrm{ag}}_{\mathrm{eff}}\tau=0.018$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+$k^{\mathrm{ag}}_{\mathrm{off}}\tau$ & $k^{\mathrm{na}}_{\mathrm{off}}\tau=2$ & $5$ & $10$ & $20$ \\
+\midrule
+$0.01$ & $1.99$ & $2.21$ & $2.22$ & $2.26$ \\
+$0.03$ & $1.94$ & $2.16$ & $2.17$ & $2.21$ \\
+$0.10$ & $1.81$ & $2.01$ & $2.02$ & $2.05$ \\
+$0.30$ & $1.54$ & $1.71$ & $1.73$ & $1.75$ \\
+$1.00$ & $1.16$ & $1.29$ & $1.30$ & $1.32$ \\
+$3.00$ & --- & $1.04$ & $1.05$ & $1.07$ \\
+\bottomrule
+\end{tabular}
+\caption{Gain at $\fout=0.4$, $\Tsw=10\,$s, relative to one-way transport at the same
+off-rates.}\label{tab:gain}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_gain.png}
+\caption{\textbf{(a)} Gain over the plane of the two dimensionless off-rates; the star marks the
+synapse operating point. \textbf{(b)} Gain against $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ for three values of
+$k^{\mathrm{na}}_{\mathrm{off}}\tau$.}
+\label{fig:gain}
+\end{figure}
+
+\section{Predictions}
+
+The outward fraction is a measured quantity that differs between genotypes \cite{kumari25}, and
+WASP$^{-/-}$ perturbs it without changing the waves or the cluster speeds.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+condition & $\fout$ \cite{kumari25} & discrimination & delivery \\
+\midrule
+primary CD8$^+$ control & $0.43$ & $37.2\pm1.6$ & $0.959$ \\
+CK666 (Arp2/3 inhibited) & $0.45$ & $38.2\pm1.6$ & $0.957$ \\
+WASP$^{-/-}$ & $0.19$ & $21.3\pm0.5$ & $0.976$ \\
+Jurkat & $0.11$ & $18.7\pm0.4$ & $0.979$ \\
+\bottomrule
+\end{tabular}
+\caption{Predictions at $\Tsw=10\,$s and the operating point of Table~\ref{tab:par}.}
+\label{tab:pred}
+\end{table}
+
+\begin{enumerate}\itemsep2pt
+\item WASP$^{-/-}$ discriminates $1.75\times$ worse than control, while delivering more
+($0.959\to0.976$). The sign of the delivery change separates this from reduced signalling.
+\item CK666 leaves $\fout$ unchanged and is predicted to leave discrimination unchanged
+($1.02\times$). That perturbation has been performed \cite{kumari25}.
+\item The effect requires $\Tsw\lesssim\tau$; at $\Tsw=300\,$s it is $16.0$ against $14.7$.
+\item Jurkat cells differ in both the outward fraction and the waves themselves, and do not
+isolate the variable.
+\end{enumerate}
+
+The corresponding experiment is the assay of \cite{kumari25} with a pMHC potency series in place
+of anti-CD3, in control and WASP$^{-/-}$ cells; the predicted potency gap narrows by $1.75\times$.
+
+\section{Scope and limitations}
+
+$\Tsw$ is unmeasured and sets the magnitude of the effect. Discrimination increases monotonically
+as $\Tsw$ falls, with no optimum, so the model supports tunability but not tuning.
+
+The simulation carries one transported species and omits size-based segregation, so it reproduces
+the transport of \cite{siokis18} but not its bull's-eye organisation. Whether reproducing the full
+two-species model changes $\Pem$ is untested.
+
+Off-rates are force-independent here. Catch-bond behaviour under actin-driven load
+\cite{liu14,sibener18} would make the effective lifetime depend on radial position through the
+local flow speed, which is not modelled.
+
+Arrival at the cSMAC is scored as the productive outcome, while the cSMAC is also where
+signalling terminates \cite{varma06}. Under the alternative reading, in which the output is the
+interval a complex stays engaged before arrival, bidirectional transport acts in the same
+direction, since it lengthens that interval for surviving complexes; but the quantity scored
+would be accumulated engaged time rather than delivered fraction, and the gain has not been
+computed for it.
+
+Parameters derive from supported-bilayer experiments. This matters for cluster diffusivity: the
+measured $D\propto1/N$ scaling for membrane-bound oligomers \cite{foley21} is attributed to
+contact area with the substrate, which a cell--cell synapse does not have, while continuum
+hydrodynamics places a $10\,$nm cluster at reduced radius $3.6\times10^{-4}$, deep in the
+Saffman--Delbr\"uck regime where diffusivity falls only logarithmically with size
+\cite{saffman75,petrov08}. The two give $\Pem=2.4$ and $\Pem=21$ respectively at $N=10$
+(Appendix~\ref{app:diff}).
+
+The premise $\Delta k>0$ rests on force-free measurements \cite{odonoghue13} against force-based
+ones \cite{huang10}.
+
+Anterograde waves have been interpreted as protecting receptors from central degradation
+\cite{kumari25}. The present result is compatible with that and adds a second consequence of the
+same excursions.
+
+\appendix
+
+\section{One-dimensional theory}\label{app:1d}
+
+\subsection{Exact solution}
+With $\xi=x/L$, the steady state $D\rho''-v\rho'-\koff\rho=0$ becomes
+$\rho''-\Pem\rho'-\Da_S\rho=0$ with roots $m_\pm=\tfrac12(\Pem\pm q_S)$,
+$q_S=\sqrt{\Pem^2+4\Da_S}$. For a fixed influx at the source and no flux at the readout,
+with total flux $J=-\rho'+\Pem\rho$ and $J(0)=j$, $J(1)=0$,
+\begin{equation}
+\rho_S(1)=\frac{j}{\Da_S}\,e^{\Pem/2}\,\frac{q_S/2}{\sinh(q_S/2)},\qquad
+\frac{\eta}{\eta_{\mathrm{eq}}}=\frac{q_R}{q_W}\frac{\sinh(q_W/2)}{\sinh(q_R/2)} .
+\label{eq:fid1d}
+\end{equation}
+Setting $\Pem=0$ reproduces Eq.~(S19) of \cite{galstyan20}; the ratio of the two expressions
+simplifies to $1$ symbolically. The factor $e^{\Pem/2}$ cancels from the fidelity, so flow raises
+delivery exponentially while entering discrimination only through $q_S$.
+
+\subsection{Scaling laws and crossover}
+Expanding Eq.~\eqref{eq:fid1d} for $q_S\gg1$ gives Eqs.~\eqref{eq:sqrt} and \eqref{eq:adv}. At
+$\Pem=500$, $\Da_R=40$, $\Da_W=400$, Eq.~\eqref{eq:fid1d} gives $0.716$ against $0.720$ from
+Eq.~\eqref{eq:adv}. At matched transit time the laws cross at
+\begin{equation}
+\tau^{*}=\left(\sqrt{k^{\mathrm{na}}_{\mathrm{off}}}+\sqrt{k^{\mathrm{ag}}_{\mathrm{off}}}\right)^{-2}=0.40\ \mathrm{s}
+\quad (k^R=0.1,\ k^{\mathrm{na}}=1.6\ \mathrm{s}^{-1}).
+\end{equation}
+At the synapse's transit times the advective exponent exceeds the diffusive one by $9.2$ at
+$\tau=49\,$s, $20.6$ at $245\,$s and $29.1$ at $490\,$s.
+
+\subsection{Absorbing readout}
+Complexes are internalised at the cSMAC, so the physical boundary condition is absorbing. The
+observable is then the outflux, and
+\begin{equation}
+\frac{J(1)}{j}=\frac{q\,e^{\Pem/2}}{\Pem\sinh(q/2)+q\cosh(q/2)},
+\label{eq:absflux}
+\end{equation}
+which reduces to $1/\cosh\sqrt{\Da}$ as $\Pem\to0$ and to $e^{-\Da/\Pem}=e^{-\koff\tau}$ as
+$\Pem\to\infty$. Both scaling laws are unchanged. At $\Da_R=25$, $\Da_W=100$ the two boundary
+conditions agree to better than $1\%$ for $\Pem\gtrsim100$ and differ at low $\Pem$ by exactly
+$\tfrac12\ln\eta_{\mathrm{eq}}$, a prefactor the reflecting solution carries.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{deff_and_bc.png}
+\caption{\textbf{(a)} Cluster diffusivity under the two hydrodynamic limits
+(Appendix~\ref{app:diff}). \textbf{(b)} Fidelity enhancement for the two readout boundary
+conditions at $\Da_R=25$, $\Da_W=100$.}
+\end{figure}
+
+\section{Radial geometry}\label{app:radial}
+
+On the disc with $v(r)=v_R r/R$, the survival probability from radius $r$ satisfies a Riccati
+equation integrated backward from the rim; forward integration is unstable because the branch
+$p\simeq-\koff/v$ has linearised eigenvalue $+v/D$. In the advection-dominated limit the density
+is a power law, $\rho\sim r^{\koff R/v_R-2}$, rather than an exponential.
+
+Fidelity exponents at the synapse's parameters are $231.7$ for $v\propto r$, $126.3$ for constant
+$v$ and $79.3$ for $v\propto1/r$ (measured). The speed--fidelity trade-off ratio
+$\ln(\text{fidelity})/-\ln(\text{delivery})$ is $\Delta k/k^{\mathrm{ag}}_{\mathrm{off}}=9.00$ for all three
+profiles: the flow profile sets the operating point but not the trade-off. The advective and
+diffusive zones meet at $r^{*}=R\sqrt{D\koff}/v_R$, which at the two-bond operating point is
+$0.31\,\mu$m for the agonist and $3.06\,\mu$m for the non-agonist.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{radial_proofreading.png}
+\caption{Radial geometry: fidelity against effective diffusivity for three flow profiles, and the
+local P\'eclet number across the synapse radius.}
+\end{figure}
+
+\section{Cluster kinetics}\label{app:cluster}
+
+A cluster with $n$ of $N$ bonds breaks at $n\koff$ and rebinds at $(N-n)\kappa$. The effective
+off-rate is the inverse mean first-passage time to $n=0$ from the typical occupancy
+$n_b=\mathrm{round}[N\kappa/(\kappa+\koff)]$, computed by backward recursion
+$d_i=(1+\lambda_id_{i+1})/\mu_i$ with $\lambda_i=(N-i)\kappa$ and $\mu_i=i\koff$; the direct
+linear solve is singular beyond $N\simeq20$ because the mean first-passage time spans $e^{40}$.
+
+Scanning $N=1$--$12$ and $\kappa=0.1$--$4000\,$s$^{-1}$ at $\tau=257\,$s, only $N=2$ and $N=3$
+place the total discrimination in the observed $10^2$--$10^3$ band. At $N=2$, $\kappa=224\,$s$^{-1}$:
+$k^{\mathrm{ag}}_{\mathrm{eff}}=8.9\times10^{-5}$, $k^{\mathrm{na}}_{\mathrm{eff}}=2.2\times10^{-2}\,$s$^{-1}$, with
+avidity contributing $99\times$ and transport $9.4\times$. Re-scanning against the measured
+crossing-time distribution moves the band to $N=2$, $\kappa\approx500$--$1000\,$s$^{-1}$.
+
+Converting $\kappa=A_ck_{\mathrm{on}}/A_{\mathrm{confine}}$ with
+$A_ck_{\mathrm{on}}=1.2\times10^{-2}\,\mu$m$^4$s$^{-1}$ \cite{huang10} gives $\kappa=1.2$, $4.8$,
+$30.0$, $120.0$ and $244.9\,$s$^{-1}$ at partner spacings of $100$, $50$, $20$, $10$ and $7\,$nm.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{cluster_avidity.png}
+\caption{Effective off-rate against cluster size, and total discrimination against rebinding rate,
+with the observed band.}
+\end{figure}
+
+\section{Cluster diffusivity}\label{app:diff}
+
+The Petrov--Schwille approximation to the Hughes--Pailthorpe--White solution reproduces it to
+better than $0.015\%$ over reduced radius $\varepsilon=a(\mu_1+\mu_2)/\eta_s$ from $10^{-3}$ to
+$10^{5}$ \cite{petrov08}. Fitting $\eta_s$ to $D_c=0.06\,\mu$m$^2$s$^{-1}$ at $a_1=3\,$nm and
+$310\,$K gives $\eta_s=5.2\times10^{-8}\,$Pa\,s\,m and a hydrodynamic length of $26.1\,\mu$m. A
+cluster of $N$ complexes, treated as a disc of area $Na_1^2$, then has
+$\varepsilon=1.2\times10^{-4}$ at $N=1$ and $3.6\times10^{-4}$ at $N=10$, with $D$ falling only
+to $0.875\,D_1$; $\varepsilon=1$ requires $a=26\,\mu$m. Hydrodynamically the cluster is deep in
+the Saffman--Delbr\"uck regime \cite{saffman75} and $\Pem$ stays between $2.1$ and $2.7$ for
+$N\le50$.
+
+The alternative, $D\propto1/N$, is measured directly for dynamin oligomers on supported bilayers
+across tetramer to decamer and attributed to contact area with the bilayer growing linearly with
+oligomeric state \cite{foley21}. Equating substrate friction to the hydrodynamic drag on a
+monomer requires a friction coefficient near $2.5\times10^{9}\,$N\,s\,m$^{-3}$, the order
+reported for bilayer--substrate friction. Under this scaling $\Pem$ reaches $12.7$ at $N=6$ and
+$21.2$ at $N=10$. The contested single-protein dependence $D\propto R^{-1.04}$ over radii
+$0.55$--$3.2\,$nm \cite{gambin06} gives $D\propto N^{-1/2}$ for a disc and $\Pem=6.7$ at $N=10$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fork.png}
+\caption{\textbf{(a)} P\'eclet number against cluster size under the two hydrodynamic limits.
+\textbf{(b)} Simulated discrimination against cluster diffusivity at fixed flow speed, against the
+ceiling $e^{\Delta k\tau}=169$.}
+\end{figure}
+
+\section{Dependence on flow speed and diffusivity}\label{app:regime}
+
+Raising the flow speed at fixed geometry reduces discrimination, because
+$\tau=(R/v_R)\ln(R/r_c)$ shrinks: simulated values are $15.6$, $7.5$, $4.0$, $2.6$ and $2.0$ at
+$v_R=34$, $62$, $106$, $159$ and $200\,$nm\,s$^{-1}$ ($\Pem=2.7$ to $16.4$).
+
+Lowering the diffusivity at fixed flow speed raises it, and the crossing time is unchanged:
+$17.3$, $31.0$, $53.2$, $69.8$ and $74.9$ at $D=0.060$, $0.030$, $0.015$, $0.010$ and
+$0.006\,\mu$m$^2$s$^{-1}$ ($\Pem=2.1$ to $21.2$), with mean crossing time $223$ to $221\,$s and
+coefficient of variation falling from $0.68$ to $0.26$. Below $D\simeq0.015$ the measured value
+is closer to Eq.~\eqref{eq:adv} than to Eq.~\eqref{eq:sqrt}. The discrimination saturates near
+$75$ because $e^{\Delta k\tau}=169$ at $\tau=230\,$s is a ceiling.
+
+\section{Simulation details}\label{app:sim}
+
+\subsection{Calibration}
+The hop bias was calibrated against the zero-bias diffusion baseline. A reflecting rim produces a
+spurious inward drift of $+0.0216\,\mu$m\,s$^{-1}$ for unbiased walkers started in a thin annulus
+beside it; at $0.80R$ the baseline is $-0.0025\,\mu$m\,s$^{-1}$, consistent with free 2D
+diffusion. Measuring away from the wall and subtracting the baseline gives $\beta=0.1704$ and a
+fitted rim speed of $0.0258\,\mu$m\,s$^{-1}$ against the target $0.026$. The analytic estimate
+$-\ln[1-v/(\tfrac14 ak_{\mathrm{hop}})]=0.1293$ agrees to $8\%$. Drift must be measured over
+short intervals: over $4000$ sweeps ($327\,$s) clusters reach the centre and the apparent drift
+saturates at $0.010\,\mu$m\,s$^{-1}$.
+
+\subsection{Lattice refinement and performance}
+A lattice drift is bounded by $v\le D/(4a)$, which at $a=70\,$nm and $D=0.006\,\mu$m$^2$s$^{-1}$
+falls below the target speed. A $400\times400$ lattice of $24.5\,$nm sites removes the bound and
+gives mean crossing times within $3$--$10\%$ of the coarse lattice at $D=0.060$, $0.030$ and
+$0.015\,\mu$m$^2$s$^{-1}$. The kernel sustains $1.34\times10^{8}$ events\,s$^{-1}$; one
+$2000\,$s replicate at 300 clusters takes $0.05\,$s.
+
+\subsection{Validation}
+With one bond and no rebinding, measured survival matches $\langle e^{-\koff t}\rangle$ over the
+measured crossing-time distribution: $0.712$, $0.475$, $0.235$ and $0.088$ measured against
+$0.692$, $0.429$, $0.220$ and $0.076$ predicted at $\koff=0.002$, $0.005$, $0.010$ and
+$0.020\,$s$^{-1}$. Using $e^{-\koff\langle t\rangle}$ instead gives $0.674$, $0.374$, $0.140$ and
+$0.020$.
+
+\section{Bidirectional transport: continuum treatment}\label{app:bidir}
+
+With states $-$ (inward at $v(r)$) and $+$ (outward at $v(r)$), switching at $\alpha$ and $\beta$
+with $\fout=\alpha/(\alpha+\beta)$ and $\Tsw=1/(\alpha+\beta)$, the backward survival equations
+are
+\begin{align}
+-v(r)\,u_-' + \alpha(u_+-u_-) - \koff u_- &= 0,\\
++v(r)\,u_+' + \beta(u_--u_+) - \koff u_+ &= 0,
+\end{align}
+with $u_-(r_c)=1$ and $u_+(R)=0$, each characteristic carrying its own boundary condition. The
+net inward drift is $v_{\mathrm{net}}/v=1-2\fout$, and the switching contributes a run-and-tumble
+diffusivity $v^2\Tsw$, equal to $0.0068$, $0.0203$ and $0.0676\,\mu$m$^2$s$^{-1}$ at
+$\Tsw=10$, $30$ and $100\,$s.
+
+The continuum solution overstates both the gain and its cost. It gives a spatial factor of $9.44$
+one-way rising to $143.6$ at $\fout=0.4$, $\Tsw=10\,$s, with delivery falling from $0.977$ to
+$0.309$; the simulation gives $14.7\to32.8$ with delivery $0.983\to0.962$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{bidirectional.png}
+\caption{Continuum treatment: spatial factor against switching time, and the delivery cost.}
+\end{figure}
+
+\section{Robustness of the gain}\label{app:robust}
+
+Across cluster models at $\fout=0.4$, $\Tsw=10\,$s the gain is $2.15$, $2.17$, $1.99$ and $1.72$
+at $N=2$ with $\kappa=100$, $224$, $500$ and $1000\,$s$^{-1}$ ($k^{\mathrm{na}}_{\mathrm{eff}}\tau=9.61$ to
+$1.00$). At $N=3$ and above, $k^{\mathrm{na}}_{\mathrm{eff}}\tau\le0.05$ and neither ligand decays
+appreciably, so discrimination is $1.00$ and the gain is undefined. Across single-bond rates the
+gain ranges from $1.02$ to $2.39$, and collapses onto $k^{\mathrm{ag}}_{\mathrm{off}}\tau$ as in
+Table~\ref{tab:gain}: at equal $k^{\mathrm{na}}_{\mathrm{off}}\tau=15.74$ the gain is $1.31$ at
+$k^{\mathrm{ag}}_{\mathrm{off}}=0.005\,$s$^{-1}$ and $1.02$ at $0.020\,$s$^{-1}$.
+
+\begin{thebibliography}{99}\small
+\bibitem{hopfield74} J.~J. Hopfield, \emph{Kinetic proofreading: a new mechanism for reducing errors in biosynthetic processes requiring high specificity}, PNAS \textbf{71}, 4135 (1974). \href{https://doi.org/10.1073/pnas.71.10.4135}{doi:10.1073/pnas.71.10.4135}
+\bibitem{ninio75} J.~Ninio, \emph{Kinetic amplification of enzyme discrimination}, Biochimie \textbf{57}, 587 (1975). \href{https://doi.org/10.1016/s0300-9084(75)80139-8}{doi:10.1016/s0300-9084(75)80139-8}
+\bibitem{mckeithan95} T.~W. McKeithan, \emph{Kinetic proofreading in T-cell receptor signal transduction}, PNAS \textbf{92}, 5042 (1995). \href{https://doi.org/10.1073/pnas.92.11.5042}{doi:10.1073/pnas.92.11.5042}
+\bibitem{monks98} C.~R.~F. Monks, B.~A. Freiberg, H.~Kupfer \emph{et al.}, \emph{Three-dimensional segregation of supramolecular activation clusters in T cells}, Nature \textbf{395}, 82 (1998). \href{https://doi.org/10.1038/25764}{doi:10.1038/25764}
+\bibitem{grakoui99} A.~Grakoui, S.~K. Bromley, C.~Sumen \emph{et al.}, \emph{The immunological synapse: a molecular machine controlling T cell activation}, Science \textbf{285}, 221 (1999). \href{https://doi.org/10.1126/science.285.5425.221}{doi:10.1126/science.285.5425.221}
+\bibitem{yokosuka05} T.~Yokosuka, K.~Sakata-Sogawa, W.~Kobayashi \emph{et al.}, \emph{Newly generated T cell receptor microclusters initiate and sustain T cell activation by recruitment of Zap70 and SLP-76}, Nat. Immunol. \textbf{6}, 1253 (2005). \href{https://doi.org/10.1038/ni1272}{doi:10.1038/ni1272}
+\bibitem{varma06} R.~Varma, G.~Campi, T.~Yokosuka \emph{et al.}, \emph{T cell receptor-proximal signals are sustained in peripheral microclusters and terminated in the central supramolecular activation cluster}, Immunity \textbf{25}, 117 (2006). \href{https://doi.org/10.1016/j.immuni.2006.04.010}{doi:10.1016/j.immuni.2006.04.010}
+\bibitem{kaizuka07} Y.~Kaizuka, A.~D. Douglass, R.~Varma \emph{et al.}, \emph{Mechanisms for segregating T cell receptor and adhesion molecules during immunological synapse formation in Jurkat T cells}, PNAS \textbf{104}, 20296 (2007). \href{https://doi.org/10.1073/pnas.0710258105}{doi:10.1073/pnas.0710258105}
+\bibitem{demond08} A.~L. DeMond, K.~D. Mossman, T.~Starr \emph{et al.}, \emph{T cell receptor microcluster transport through molecular mazes reveals mechanism of translocation}, Biophys. J. \textbf{94}, 3286 (2008). \href{https://doi.org/10.1529/biophysj.107.119099}{doi:10.1529/biophysj.107.119099}
+\bibitem{huang10} J.~Huang, V.~I. Zarnitsyna, B.~Liu \emph{et al.}, \emph{The kinetics of two-dimensional TCR and pMHC interactions determine T-cell responsiveness}, Nature \textbf{464}, 932 (2010). \href{https://doi.org/10.1038/nature08944}{doi:10.1038/nature08944}
+\bibitem{hartman11} N.~C. Hartman and J.~T. Groves, \emph{Signaling clusters in the cell membrane}, Curr. Opin. Cell Biol. \textbf{23}, 370 (2011). \href{https://doi.org/10.1016/j.ceb.2011.05.003}{doi:10.1016/j.ceb.2011.05.003}
+\bibitem{dustin11} M.~L. Dustin and D.~Depoil, \emph{New insights into the T cell synapse from single molecule techniques}, Nat. Rev. Immunol. \textbf{11}, 672 (2011). \href{https://doi.org/10.1038/nri3066}{doi:10.1038/nri3066}
+\bibitem{odonoghue13} G.~P. O'Donoghue, R.~S. Pielak, A.~A. Smoligovets \emph{et al.}, \emph{Direct single molecule measurement of TCR triggering by agonist pMHC in living primary T cells}, eLife \textbf{2}, e00778 (2013). \href{https://doi.org/10.7554/elife.00778}{doi:10.7554/eLife.00778}
+\bibitem{siokis18} A.~Siokis, P.~A. Robert, P.~Demetriou \emph{et al.}, \emph{F-actin-driven CD28-CD80 localization in the immune synapse}, Cell Rep. \textbf{24}, 1151 (2018). \href{https://doi.org/10.1016/j.celrep.2018.06.114}{doi:10.1016/j.celrep.2018.06.114}
+\bibitem{galstyan20} V.~Galstyan, K.~Husain, F.~Xiao \emph{et al.}, \emph{Proofreading through spatial gradients}, eLife \textbf{9}, e60415 (2020). \href{https://doi.org/10.7554/elife.60415}{doi:10.7554/eLife.60415}
+\bibitem{kumari25} S.~Dey, L.~Khiangte, S.~Mandal \emph{et al.}, \emph{Actin waves guide an outward movement of microclusters in the lymphocyte immunological synapse}, EMBO Rep. (2025). \href{https://doi.org/10.1038/s44319-025-00676-2}{doi:10.1038/s44319-025-00676-2}
+\bibitem{rossi26} L.~Rossi, N.~Fillion, F.~Piazza, \emph{A thermodynamically consistent reaction--diffusion model of spatial proofreading in one and two dimensions}, bioRxiv (2026). \href{https://doi.org/10.64898/2026.07.28.741167}{doi:10.64898/2026.07.28.741167}
+\bibitem{saffman75} P.~G. Saffman and M.~Delbr\"uck, \emph{Brownian motion in biological membranes}, PNAS \textbf{72}, 3111 (1975). \href{https://doi.org/10.1073/pnas.72.8.3111}{doi:10.1073/pnas.72.8.3111}
+\bibitem{gambin06} Y.~Gambin, R.~Lopez-Esparza, M.~Reffay \emph{et al.}, \emph{Lateral mobility of proteins in liquid membranes revisited}, PNAS \textbf{103}, 2098 (2006). \href{https://doi.org/10.1073/pnas.0511026103}{doi:10.1073/pnas.0511026103}
+\bibitem{petrov08} E.~P. Petrov and P.~Schwille, \emph{Translational diffusion in lipid membranes beyond the Saffman-Delbr\"uck approximation}, Biophys. J. \textbf{94}, L41 (2008). \href{https://doi.org/10.1529/biophysj.107.126565}{doi:10.1529/biophysj.107.126565}. [Erratum: Biophys. J. \textbf{103}, 375 (2012), not consulted.]
+\bibitem{foley21} E.~D.~B. Foley, M.~S. Kushwah, G.~Young, P.~Kukura, \emph{Mass photometry enables label-free tracking and mass measurement of single proteins on lipid bilayers}, Nat. Methods \textbf{18}, 1247 (2021). \href{https://doi.org/10.1038/s41592-021-01261-w}{doi:10.1038/s41592-021-01261-w}
+\bibitem{sibener18} L.~V. Sibener, R.~A. Fernandes, E.~M. Kolawole \emph{et al.}, \emph{Isolation of a structural mechanism for uncoupling T cell receptor signaling from peptide-MHC binding}, Cell \textbf{174}, 672 (2018). \href{https://doi.org/10.1016/j.cell.2018.06.017}{10.1016/j.cell.2018.06.017}
+\bibitem{liu14} B.~Liu, W.~Chen, B.~D. Evavold and C.~Zhu, \emph{Accumulation of dynamic catch bonds between TCR and agonist peptide-MHC triggers T cell signaling}, Cell \textbf{157}, 357 (2014). \href{https://doi.org/10.1016/j.cell.2014.02.053}{10.1016/j.cell.2014.02.053}
+\bibitem{choudhuri05} K.~Choudhuri, D.~Wiseman, M.~H. Brown, K.~Gould and P.~A. van der Merwe, \emph{T-cell receptor triggering is critically dependent on the dimensions of its peptide-MHC ligand}, Nature \textbf{436}, 578 (2005). \href{https://doi.org/10.1038/nature03843}{10.1038/nature03843}
+\bibitem{davis06} S.~J. Davis and P.~A. van der Merwe, \emph{The kinetic-segregation model: TCR triggering and beyond}, Nat. Immunol. \textbf{7}, 803 (2006). \href{https://doi.org/10.1038/ni1369}{10.1038/ni1369}
+\end{thebibliography}
+\end{document}
